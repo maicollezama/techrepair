@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos y Bases de Datos - TechRepair Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .nav a:hover {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin: 3rem 0;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .section h2 {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.9), rgba(30, 41, 59, 0.9));
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+
+        .card h3 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card i {
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+
+        .resource-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .resource-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .resource-list li .title {
+            font-weight: bold;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .resource-list li .description {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .resource-list li .link {
+            color: #60a5fa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .resource-list li .link:hover {
+            color: #3b82f6;
+            text-decoration: underline;
+        }
+
+        .footer {
+            background: #0f172a;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .tab-container {
+            margin: 2rem 0;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab {
+            background: rgba(51, 65, 85, 0.8);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active, .tab:hover {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.2);
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.2);
+            border-left: 4px solid #f59e0b;
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.2);
+            border-left: 4px solid #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wordpress-content-wrapper">
+        <header class="header">
+            <h1><i class="fas fa-tools"></i> TechRepair Hub</h1>
+            <p>Portal Profesional para Técnicos en Reparación y Soporte</p>
+        </header>
+
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">🏠 Inicio</a></li>
+                <li><a href="herramientas.html">🔧 Herramientas</a></li>
+                <li><a href="software.html">💻 Software</a></li>
+                <li><a href="codigos.html">📋 Códigos</a></li>
+                <li><a href="trucos.html">💡 Trucos</a></li>
+                <li><a href="recursos.html">📚 Recursos</a></li>
+                <li><a href="cursos.html">🎓 Cursos</a></li>
+                <li><a href="servicio.html">🛠️ Servicio</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <section class="section">
+                <h2><i class="fas fa-database"></i> Recursos y Bases de Datos</h2>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab(event, 'portales')">Portales de Descarga</button>
+                        <button class="tab" onclick="showTab(event, 'manuales')">Manuales y Diagramas</button>
+                        <button class="tab" onclick="showTab(event, 'isos')">ISOs y Boot Tools</button>
+                        <button class="tab" onclick="showTab(event, 'comunidades')">Comunidades Técnicas</button>
+                    </div>
+
+                    <div id="portales" class="tab-content active">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-download"></i> Portales Seguros</h3>
+                                <ul class="resource-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-check-circle"></i> Ninite.com</span>
+                                        <span class="description">Instalador múltiple de software esencial. Permite seleccionar y descargar varios programas a la vez sin adware ni toolbars.</span>
+                                        <a href="https://ninite.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-check-circle"></i> FileHippo.com</span>
+                                        <span class="description">Biblioteca de software gratuito y comercial con versiones anteriores disponibles. Ideal para cuando necesitas una versión específica.</span>
+                                        <a href="https://filehippo.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-check-circle"></i> Fosshub.com</span>
+                                        <span class="description">Portal de descarga de software libre y de código abierto. Sin adware, sin instaladores engañosos.</span>
+                                        <a href="https://fosshub.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-check-circle"></i> PortableApps.com</span>
+                                        <span class="description">Colección de aplicaciones portátiles que no requieren instalación. Perfectas para usar desde USB o para diagnósticos.</span>
+                                        <a href="https://portableapps.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-shield-alt"></i> Recursos de Seguridad</h3>
+                                <ul class="resource-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-virus-slash"></i> VirusTotal</span>
+                                        <span class="description">Servicio que analiza archivos y URLs sospechosos utilizando múltiples motores antivirus y listas negras.</span>
+                                        <a href="https://www.virustotal.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-lock"></i> Bleeping Computer</span>
+                                        <span class="description">Portal con guías detalladas para eliminar malware y solucionar problemas de seguridad. Incluye foros de soporte.</span>
+                                        <a href="https://www.bleepingcomputer.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-user-shield"></i> Have I Been Pwned</span>
+                                        <span class="description">Verifica si una cuenta de correo electrónico ha sido comprometida en filtraciones de datos conocidas.</span>
+                                        <a href="https://haveibeenpwned.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-key"></i> Malwarebytes Labs</span>
+                                        <span class="description">Blog de investigación sobre amenazas cibernéticas con guías detalladas para identificar y eliminar malware.</span>
+                                        <a href="https://blog.malwarebytes.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning" style="margin-top: 2rem;">
+                            <i class="fas fa-exclamation-triangle" style="color: #f59e0b; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Precaución:</strong> Evita descargar software de sitios no verificados. Los portales listados aquí son confiables y seguros para uso profesional.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="manuales" class="tab-content">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-book"></i> Manuales de Servicio</h3>
+                                <ul class="resource-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-laptop"></i> Laptop-Schematics.com</span>
+                                        <span class="description">Colección de esquemas y diagramas de placas base para laptops de diversas marcas. Incluye diagramas de circuitos y boardviews.</span>
+                                        <a href="https://www.laptop-schematics.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-microchip"></i> HwRef.com</span>
+                                        <span class="description">Base de datos de manuales de servicio, diagramas y guías de reparación para equipos electrónicos.</span>
+                                        <a href="https://www.hwref.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-tools"></i> iFixit</span>
+                                        <span class="description">Guías de reparación paso a paso para miles de dispositivos, con fotos detalladas y comentarios de la comunidad.</span>
+                                        <a href="https://www.ifixit.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-mobile-alt"></i> GSMArena</span>
+                                        <span class="description">Base de datos completa de especificaciones técnicas de teléfonos móviles, útil para identificar componentes y compatibilidades.</span>
+                                        <a href="https://www.gsmarena.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-file-pdf"></i> Documentación Técnica</h3>
+                                <ul class="resource-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-server"></i> ManualsLib</span>
+                                        <span class="description">Biblioteca con más de 3 millones de manuales de productos electrónicos, incluyendo equipos informáticos y periféricos.</span>
+                                        <a href="https://www.manualslib.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-hdd"></i> HDD Guru</span>
+                                        <span class="description">Foro especializado en recuperación de datos con manuales técnicos de discos duros y herramientas especializadas.</span>
+                                        <a href="https://forum.hddguru.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-memory"></i> Crucial System Scanner</span>
+                                        <span class="description">Herramienta que identifica la memoria RAM compatible con un sistema específico, incluyendo especificaciones detalladas.</span>
+                                        <a href="https://www.crucial.com/systemscanner" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-plug"></i> Pinouts.ru</span>
+                                        <span class="description">Base de datos de diagramas de pines para conectores, cables y puertos de diversos dispositivos electrónicos.</span>
+                                        <a href="https://pinouts.ru" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="isos" class="tab-content">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-compact-disc"></i> ISOs de Sistemas Operativos</h3>
+                                <ul class="resource-list">
+                                    <li>
+                                        <span class="title"><i class="fab fa-windows"></i> Windows ISO Downloader</span>
+                                        <span class="description">Herramienta para descargar ISOs oficiales de Windows directamente desde los servidores de Microsoft.</span>
+                                        <a href="https://www.heidoc.net/joomla/technology-science/microsoft/67-microsoft-windows-iso-download-tool" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fab fa-linux"></i> DistroWatch</span>
+                                        <span class="description">Portal con información y enlaces de descarga para cientos de distribuciones Linux, incluyendo versiones especializadas para diagnóstico.</span>
+                                        <a href="https://distrowatch.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fab fa-apple"></i> Macintosh Repository</span>
+                                        <span class="description">Archivo de software para sistemas macOS, incluyendo versiones antiguas del sistema operativo y utilidades de diagnóstico.</span>
+                                        <a href="https://www.macintoshrepository.org" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-usb"></i> Herramientas de Arranque</h3>
+                                <ul class="resource-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-medkit"></i> Hiren's BootCD PE</span>
+                                        <span class="description">Colección de herramientas de diagnóstico y recuperación basada en Windows PE. Incluye utilidades para particiones, recuperación de datos, antivirus y más.</span>
+                                        <a href="https://www.hirensbootcd.org" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-stethoscope"></i> Ultimate Boot CD</span>
+                                        <span class="description">Recopilación de herramientas de diagnóstico de hardware, pruebas de memoria, discos duros y más. Ideal para identificar problemas de hardware.</span>
+                                        <a href="https://www.ultimatebootcd.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-laptop-medical"></i> Medicat DVD</span>
+                                        <span class="description">Colección completa de herramientas de diagnóstico y reparación, incluyendo Windows PE, Mini Windows 10, y utilidades de recuperación.</span>
+                                        <a href="https://gbatemp.net/threads/medicat-dvd-a-multiboot-linux-dvd.361577/" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-life-ring"></i> SystemRescue</span>
+                                        <span class="description">Distribución Linux especializada en recuperación de sistemas y datos, con herramientas para reparar sistemas que no arrancan.</span>
+                                        <a href="https://www.system-rescue.org" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success" style="margin-top: 2rem;">
+                            <i class="fas fa-info-circle" style="color: #10b981; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Consejo profesional:</strong> Mantén un USB multiboot con varias de estas herramientas utilizando Ventoy o YUMI. Te permitirá tener múltiples ISOs en un solo dispositivo USB.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="comunidades" class="tab-content">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-users"></i> Foros Técnicos</h3>
+                                <ul class="resource-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-comments"></i> Tom's Hardware</span>
+                                        <span class="description">Comunidad técnica con foros especializados en hardware, solución de problemas y guías detalladas de reparación.</span>
+                                        <a href="https://forums.tomshardware.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-comments"></i> TechPowerUp</span>
+                                        <span class="description">Foros especializados en hardware con énfasis en tarjetas gráficas, overclocking y solución de problemas avanzados.</span>
+                                        <a href="https://www.techpowerup.com/forums" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-comments"></i> Spiceworks Community</span>
+                                        <span class="description">Comunidad de profesionales IT con foros, guías y recursos para administración de sistemas y soporte técnico.</span>
+                                        <a href="https://community.spiceworks.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-comments"></i> Reddit r/techsupport</span>
+                                        <span class="description">Subreddit dedicado a la solución de problemas técnicos con una comunidad activa y conocedora.</span>
+                                        <a href="https://www.reddit.com/r/techsupport" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-chalkboard-teacher"></i> Recursos Educativos</h3>
+                                <ul class="resource-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-graduation-cap"></i> Microsoft Learn</span>
+                                        <span class="description">Plataforma de aprendizaje gratuita con módulos interactivos sobre Windows, redes, seguridad y más.</span>
+                                        <a href="https://learn.microsoft.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-graduation-cap"></i> Cisco Networking Academy</span>
+                                        <span class="description">Cursos gratuitos sobre redes, seguridad informática y sistemas operativos.</span>
+                                        <a href="https://www.netacad.com" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-graduation-cap"></i> Khan Academy</span>
+                                        <span class="description">Plataforma educativa gratuita con cursos sobre programación, electrónica básica y matemáticas.</span>
+                                        <a href="https://www.khanacademy.org" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-graduation-cap"></i> edX</span>
+                                        <span class="description">Cursos gratuitos de universidades de élite sobre informática, programación y tecnologías emergentes.</span>
+                                        <a href="https://www.edx.org" target="_blank" class="link"><i class="fas fa-external-link-alt"></i> Visitar sitio</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info" style="margin-top: 2rem; background: rgba(59, 130, 246, 0.2); border-left: 4px solid #3b82f6;">
+                            <i class="fas fa-lightbulb" style="color: #3b82f6; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Recomendación:</strong> Participar activamente en comunidades técnicas no solo te ayuda a resolver problemas, sino que también te mantiene actualizado sobre nuevas tecnologías y métodos de reparación.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; text-align: center;">
+                    <h3 style="color: #10b981; margin-bottom: 1rem;"><i class="fas fa-bookmark"></i> Biblioteca Personal</h3>
+                    <p style="margin-bottom: 1.5rem;">Organiza tu propia biblioteca de recursos técnicos para acceso rápido durante las reparaciones.</p>
+                    <div class="grid" style="max-width: 800px; margin: 0 auto;">
+                        <div class="card">
+                            <h3><i class="fas fa-folder-open"></i> Estructura Recomendada</h3>
+                            <ul class="resource-list">
+                                <li>
+                                    <span class="title">1. Drivers por Fabricante</span>
+                                    <span class="description">Organiza los controladores por marca y tipo de dispositivo</span>
+                                </li>
+                                <li>
+                                    <span class="title">2. Herramientas de Diagnóstico</span>
+                                    <span class="description">Clasifica por tipo: hardware, red, malware, recuperación</span>
+                                </li>
+                                <li>
+                                    <span class="title">3. Manuales de Servicio</span>
+                                    <span class="description">Organiza por marca y modelo de dispositivo</span>
+                                </li>
+                                <li>
+                                    <span class="title">4. ISOs y Medios de Instalación</span>
+                                    <span class="description">Sistemas operativos, herramientas de arranque y utilidades</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 2rem 0;">
+                <div>
+                    <h3 style="color: #10b981; margin-bottom: 1rem;"><i class="fas fa-tools"></i> TechRepair Hub</h3>
+                    <p style="color: #94a3b8;">Portal de recursos técnicos y servicio profesional especializado</p>
+                </div>
+                <div>
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">Recursos Disponibles</h4>
+                    <ul style="list-style: none; color: #94a3b8;">
+                        <li>• Herramientas de diagnóstico</li>
+                        <li>• Códigos y comandos</li>
+                        <li>• Guías especializadas</li>
+                        <li>• Cursos y certificaciones</li>
+                    </ul>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">¿Necesitas ayuda técnica?</h4>
+                    <a href="https://wa.link/6zv8zc" target="_blank" 
+                       style="background: linear-gradient(135deg, #25d366, #128c7e); 
+                              color: white; padding: 0.8rem 1.5rem; border-radius: 25px; 
+                              text-decoration: none; font-weight: bold;
+                              display: inline-flex; align-items: center; gap: 0.5rem;
+                              box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
+                        <i class="fab fa-whatsapp"></i> Contáctanos
+                    </a>
+                    <p style="color: #94a3b8; margin-top: 1rem; font-size: 0.9rem;">
+                        Soporte profesional disponible
+                    </p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 1rem; text-align: center;">
+                <p>&copy; 2025 TechRepair Hub - Portal de recursos técnicos y servicios profesionales</p>
+            </div>
+        </footer>
+
+        <script>
+            // Función para mostrar tabs
+            function showTab(evt, tabName) {
+                var i, tabcontent, tabs;
+                
+                tabcontent = document.getElementsByClassName("tab-content");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].classList.remove("active");
+                }
+                
+                tabs = document.getElementsByClassName("tab");
+                for (i = 0; i < tabs.length; i++) {
+                    tabs[i].classList.remove("active");
+                }
+                
+                document.getElementById(tabName).classList.add("active");
+                evt.currentTarget.classList.add("active");
+            }
+
+            // Efectos de animación al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observar todas las cards para animación
+            document.addEventListener('DOMContentLoaded', function() {
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.6s ease';
+                    observer.observe(card);
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>

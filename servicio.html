@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicio Técnico Profesional - TechRepair Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .nav a:hover {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin: 3rem 0;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .section h2 {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.9), rgba(30, 41, 59, 0.9));
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+
+        .card h3 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card i {
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+
+        .service-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .service-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .service-list li .title {
+            font-weight: bold;
+            color: #10b981;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-list li .description {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .service-list li .price {
+            color: #f59e0b;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            background: #0f172a;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .tab-container {
+            margin: 2rem 0;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab {
+            background: rgba(51, 65, 85, 0.8);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active, .tab:hover {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.2);
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.2);
+            border-left: 4px solid #f59e0b;
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.2);
+            border-left: 4px solid #ef4444;
+        }
+
+        .testimonial {
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .testimonial .quote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            position: relative;
+            padding: 0 1.5rem;
+        }
+
+        .testimonial .quote:before {
+            content: '\201C';
+            font-size: 2rem;
+            position: absolute;
+            left: 0;
+            top: -0.5rem;
+            color: #3b82f6;
+        }
+
+        .testimonial .quote:after {
+            content: '\201D';
+            font-size: 2rem;
+            position: absolute;
+            right: 0;
+            bottom: -1.5rem;
+            color: #3b82f6;
+        }
+
+        .testimonial .author {
+            text-align: right;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .contact-button {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .contact-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        .qr-code {
+            max-width: 200px;
+            margin: 1rem auto;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: auto;
+        }
+
+        .service-process {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+        }
+
+        .step-title {
+            color: #10b981;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-process {
+                gap: 1rem;
+            }
+
+            .process-step {
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wordpress-content-wrapper">
+        <header class="header">
+            <h1><i class="fas fa-tools"></i> TechRepair Hub</h1>
+            <p>Portal Profesional para Técnicos en Reparación y Soporte</p>
+        </header>
+
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">🏠 Inicio</a></li>
+                <li><a href="herramientas.html">🔧 Herramientas</a></li>
+                <li><a href="software.html">💻 Software</a></li>
+                <li><a href="codigos.html">📋 Códigos</a></li>
+                <li><a href="trucos.html">💡 Trucos</a></li>
+                <li><a href="recursos.html">📚 Recursos</a></li>
+                <li><a href="cursos.html">🎓 Cursos</a></li>
+                <li><a href="servicio.html">🛠️ Servicio</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <section class="section">
+                <h2><i class="fas fa-headset"></i> Servicio Técnico Profesional</h2>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab(event, 'servicios')">Servicios Disponibles</button>
+                        <button class="tab" onclick="showTab(event, 'casos')">Casos de Éxito</button>
+                        <button class="tab" onclick="showTab(event, 'proceso')">Proceso de Trabajo</button>
+                        <button class="tab" onclick="showTab(event, 'contacto')">Contacto</button>
+                    </div>
+
+                    <div id="servicios" class="tab-content active">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-wrench"></i> Servicios de Reparación</h3>
+                                <ul class="service-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-laptop-medical"></i> Reparación de Laptops</span>
+                                        <span class="description">Diagnóstico y reparación de problemas de hardware y software en laptops de todas las marcas. Incluye reemplazo de componentes, reparación de placas madre y recuperación de datos.</span>
+                                        <span class="price">Desde $50 USD (según complejidad)</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-desktop"></i> Reparación de Computadoras de Escritorio</span>
+                                        <span class="description">Solución de problemas en PCs de escritorio, reemplazo de componentes defectuosos, actualización de hardware y optimización del sistema.</span>
+                                        <span class="price">Desde $40 USD (según complejidad)</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-mobile-alt"></i> Reparación de Dispositivos Móviles</span>
+                                        <span class="description">Reparación de smartphones y tablets con problemas de software, reemplazo de pantallas, baterías y otros componentes dañados.</span>
+                                        <span class="price">Desde $30 USD (según complejidad)</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-hdd"></i> Recuperación de Datos</span>
+                                        <span class="description">Recuperación de información de discos duros dañados, memorias USB, tarjetas SD y otros dispositivos de almacenamiento.</span>
+                                        <span class="price">Desde $60 USD (según complejidad)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-shield-alt"></i> Servicios de Mantenimiento</h3>
+                                <ul class="service-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-broom"></i> Mantenimiento Preventivo</span>
+                                        <span class="description">Limpieza profunda de componentes, reemplazo de pasta térmica, eliminación de polvo, actualización de software y optimización del sistema.</span>
+                                        <span class="price">Desde $35 USD (según equipo)</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-virus-slash"></i> Eliminación de Malware</span>
+                                        <span class="description">Detección y eliminación de virus, spyware, ransomware y otros tipos de malware. Incluye configuración de protecciones para prevenir futuras infecciones.</span>
+                                        <span class="price">Desde $40 USD (según complejidad)</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-tachometer-alt"></i> Optimización de Rendimiento</span>
+                                        <span class="description">Análisis y mejora del rendimiento del sistema, eliminación de programas innecesarios, configuración para máxima velocidad y eficiencia.</span>
+                                        <span class="price">Desde $30 USD</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-database"></i> Respaldo y Migración de Datos</span>
+                                        <span class="description">Creación de copias de seguridad de información importante y migración de datos entre dispositivos o sistemas operativos.</span>
+                                        <span class="price">Desde $25 USD (según volumen)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="grid" style="margin-top: 2rem;">
+                            <div class="card">
+                                <h3><i class="fas fa-network-wired"></i> Servicios de Instalación</h3>
+                                <ul class="service-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-server"></i> Configuración de Redes</span>
+                                        <span class="description">Instalación y configuración de redes domésticas o empresariales, routers, switches, puntos de acceso Wi-Fi y solución de problemas de conectividad.</span>
+                                        <span class="price">Desde $45 USD (según complejidad)</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-windows"></i> Instalación de Sistemas Operativos</span>
+                                        <span class="description">Instalación limpia de Windows, macOS o Linux, configuración de controladores y software esencial, personalización según necesidades del usuario.</span>
+                                        <span class="price">Desde $35 USD</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-cloud"></i> Configuración de Servicios en la Nube</span>
+                                        <span class="description">Configuración de servicios de almacenamiento en la nube, sincronización de datos y acceso remoto seguro a información.</span>
+                                        <span class="price">Desde $30 USD</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-lock"></i> Implementación de Seguridad</span>
+                                        <span class="description">Instalación y configuración de soluciones de seguridad: antivirus, firewalls, VPNs, cifrado de datos y protección contra amenazas avanzadas.</span>
+                                        <span class="price">Desde $50 USD (según alcance)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-user-tie"></i> Servicios Empresariales</h3>
+                                <ul class="service-list">
+                                    <li>
+                                        <span class="title"><i class="fas fa-building"></i> Soporte Técnico para Empresas</span>
+                                        <span class="description">Servicio de soporte técnico presencial o remoto para empresas, con tiempos de respuesta garantizados y soluciones adaptadas a necesidades corporativas.</span>
+                                        <span class="price">Planes mensuales desde $200 USD</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-server"></i> Mantenimiento de Servidores</span>
+                                        <span class="description">Instalación, configuración y mantenimiento de servidores físicos o virtuales, incluyendo servicios de backup, monitoreo y actualizaciones de seguridad.</span>
+                                        <span class="price">Desde $100 USD (según complejidad)</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-users-cog"></i> Consultoría IT</span>
+                                        <span class="description">Asesoramiento profesional para optimizar infraestructura tecnológica, mejorar seguridad y reducir costos operativos en entornos empresariales.</span>
+                                        <span class="price">$60 USD por hora</span>
+                                    </li>
+                                    <li>
+                                        <span class="title"><i class="fas fa-graduation-cap"></i> Capacitación de Personal</span>
+                                        <span class="description">Formación personalizada para empleados en uso de software, mejores prácticas de seguridad y procedimientos técnicos específicos.</span>
+                                        <span class="price">Desde $150 USD por sesión</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success" style="margin-top: 2rem;">
+                            <i class="fas fa-info-circle" style="color: #10b981; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Garantía de servicio:</strong> Todos nuestros servicios incluyen garantía de 30 días. Si el problema persiste o reaparece durante este período, realizaremos la revisión y reparación sin costo adicional.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="casos" class="tab-content">
+                        <h3 style="color: #10b981; margin-bottom: 1.5rem; text-align: center;"><i class="fas fa-trophy"></i> Casos de Éxito</h3>
+                        
+                        <div class="testimonial">
+                            <div class="quote">
+                                Mi laptop Dell tenía problemas graves de sobrecalentamiento y apagados repentinos. Después de llevarla a dos técnicos que no pudieron solucionar el problema, TechRepair Hub diagnosticó correctamente un problema en el sistema de refrigeración y en la placa madre. Repararon ambos problemas y ahora mi laptop funciona perfectamente, incluso mejor que cuando era nueva.
+                            </div>
+                            <div class="author">- Carlos Méndez, Diseñador Gráfico</div>
+                        </div>
+
+                        <div class="testimonial">
+                            <div class="quote">
+                                Perdí todos mis archivos importantes cuando mi disco duro dejó de funcionar repentinamente. Estaba desesperada porque tenía proyectos de trabajo y fotos familiares que no había respaldado. El servicio de recuperación de datos de TechRepair Hub logró recuperar el 98% de mis archivos. Un servicio rápido y profesional que salvó mi trabajo y mis recuerdos.
+                            </div>
+                            <div class="author">- María González, Arquitecta</div>
+                        </div>
+
+                        <div class="testimonial">
+                            <div class="quote">
+                                Como pequeña empresa, dependemos totalmente de nuestros equipos informáticos. Cuando nuestra red dejó de funcionar y afectó a todos los departamentos, TechRepair Hub respondió en menos de una hora. Diagnosticaron un problema en el servidor principal y lo resolvieron el mismo día. Su servicio empresarial nos ha ahorrado tiempo y dinero en múltiples ocasiones.
+                            </div>
+                            <div class="author">- Roberto Sánchez, Gerente de Operaciones</div>
+                        </div>
+
+                        <div class="grid" style="margin-top: 2rem;">
+                            <div class="card">
+                                <h3><i class="fas fa-clipboard-check"></i> Estadísticas de Servicio</h3>
+                                <ul style="list-style: none; margin: 1rem 0;">
+                                    <li style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <span>Tasa de éxito en reparaciones:</span>
+                                        <span style="color: #10b981; font-weight: bold;">98%</span>
+                                    </li>
+                                    <li style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <span>Tiempo promedio de diagnóstico:</span>
+                                        <span style="color: #10b981; font-weight: bold;">24 horas</span>
+                                    </li>
+                                    <li style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <span>Clientes satisfechos:</span>
+                                        <span style="color: #10b981; font-weight: bold;">+5,000</span>
+                                    </li>
+                                    <li style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <span>Años de experiencia:</span>
+                                        <span style="color: #10b981; font-weight: bold;">15+</span>
+                                    </li>
+                                    <li style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                                        <span>Tasa de recomendación:</span>
+                                        <span style="color: #10b981; font-weight: bold;">96%</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-project-diagram"></i> Proyectos Destacados</h3>
+                                <ul class="service-list">
+                                    <li>
+                                        <span class="title">Recuperación de servidor crítico</span>
+                                        <span class="description">Restauración de un servidor empresarial con bases de datos críticas después de un ataque de ransomware, sin pérdida de información.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Implementación de infraestructura IT</span>
+                                        <span class="description">Diseño e implementación completa de infraestructura tecnológica para una empresa de 50 empleados, incluyendo servidores, red y seguridad.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Recuperación de datos forense</span>
+                                        <span class="description">Recuperación de datos de dispositivos severamente dañados por agua y fuego para procedimientos legales.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="proceso" class="tab-content">
+                        <h3 style="color: #10b981; margin-bottom: 1.5rem; text-align: center;"><i class="fas fa-tasks"></i> Nuestro Proceso de Trabajo</h3>
+                        
+                        <div class="service-process">
+                            <div class="process-step">
+                                <div class="step-number">1</div>
+                                <div class="step-title">Contacto Inicial</div>
+                                <p>Recibimos tu solicitud y recopilamos información básica sobre el problema</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-number">2</div>
+                                <div class="step-title">Diagnóstico</div>
+                                <p>Realizamos un análisis técnico completo para identificar la causa raíz</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-number">3</div>
+                                <div class="step-title">Presupuesto</div>
+                                <p>Te presentamos un presupuesto detallado sin compromiso</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-number">4</div>
+                                <div class="step-title">Reparación</div>
+                                <p>Ejecutamos la solución técnica con componentes de alta calidad</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-number">5</div>
+                                <div class="step-title">Pruebas</div>
+                                <p>Verificamos exhaustivamente que todo funcione correctamente</p>
+                            </div>
+                            <div class="process-step">
+                                <div class="step-number">6</div>
+                                <div class="step-title">Entrega</div>
+                                <p>Te explicamos el trabajo realizado y las recomendaciones</p>
+                            </div>
+                        </div>
+
+                        <div class="grid" style="margin-top: 2rem;">
+                            <div class="card">
+                                <h3><i class="fas fa-tools"></i> Equipamiento Profesional</h3>
+                                <p style="margin-bottom: 1rem;">Utilizamos herramientas y equipos de diagnóstico profesionales para garantizar reparaciones precisas y duraderas:</p>
+                                <ul style="list-style: none; margin: 1rem 0;">
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-check" style="color: #10b981; margin-right: 0.5rem;"></i> Estaciones de soldadura BGA profesionales
+                                    </li>
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-check" style="color: #10b981; margin-right: 0.5rem;"></i> Osciloscopios y multímetros de precisión
+                                    </li>
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-check" style="color: #10b981; margin-right: 0.5rem;"></i> Software de diagnóstico especializado
+                                    </li>
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-check" style="color: #10b981; margin-right: 0.5rem;"></i> Equipos de recuperación de datos profesionales
+                                    </li>
+                                    <li style="padding: 0.5rem 0;">
+                                        <i class="fas fa-check" style="color: #10b981; margin-right: 0.5rem;"></i> Laboratorio con protección ESD y ambiente controlado
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-certificate"></i> Nuestros Compromisos</h3>
+                                <ul style="list-style: none; margin: 1rem 0;">
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-shield-alt" style="color: #3b82f6; margin-right: 0.5rem;"></i> <strong>Confidencialidad:</strong> Protegemos tu información y privacidad en todo momento
+                                    </li>
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-clock" style="color: #3b82f6; margin-right: 0.5rem;"></i> <strong>Puntualidad:</strong> Cumplimos con los plazos acordados
+                                    </li>
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-hand-holding-usd" style="color: #3b82f6; margin-right: 0.5rem;"></i> <strong>Transparencia:</strong> Sin costos ocultos ni sorpresas
+                                    </li>
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-award" style="color: #3b82f6; margin-right: 0.5rem;"></i> <strong>Calidad:</strong> Utilizamos componentes y repuestos originales o de alta calidad
+                                    </li>
+                                    <li style="padding: 0.5rem 0;">
+                                        <i class="fas fa-redo" style="color: #3b82f6; margin-right: 0.5rem;"></i> <strong>Garantía:</strong> Respaldamos nuestro trabajo con garantías claras
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning" style="margin-top: 2rem;">
+                            <i class="fas fa-exclamation-triangle" style="color: #f59e0b; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Importante:</strong> Para un diagnóstico más preciso, es recomendable proporcionar la mayor cantidad de información posible sobre el problema: cuándo comenzó, mensajes de error específicos, comportamientos anómalos y cualquier intento previo de solución.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="contacto" class="tab-content">
+                        <h3 style="color: #10b981; margin-bottom: 1.5rem; text-align: center;"><i class="fas fa-paper-plane"></i> Contacta con Nuestro Equipo Técnico</h3>
+                        
+                        <div style="text-align: center; margin: 2rem 0;">
+                            <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Estamos disponibles para resolver tus problemas técnicos y ofrecerte el mejor servicio profesional.</p>
+                            
+                            <a href="https://wa.link/6zv8zc" target="_blank" class="contact-button">
+                                <i class="fab fa-whatsapp" style="font-size: 1.5rem;"></i> Contactar por WhatsApp
+                            </a>
+                            
+                            <p style="margin: 1.5rem 0; font-size: 0.9rem; color: #94a3b8;">O escanea nuestro código QR</p>
+                            
+                            <div class="qr-code">
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.link/6zv8zc" alt="Código QR para WhatsApp">
+                            </div>
+                        </div>
+
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-map-marker-alt"></i> Ubicación</h3>
+                                <p style="margin-bottom: 1rem;">Ofrecemos servicios presenciales y remotos:</p>
+                                <ul style="list-style: none; margin: 1rem 0;">
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-building" style="color: #3b82f6; margin-right: 0.5rem;"></i> <strong>Oficina central:</strong> Av. Tecnológica 123, Ciudad Innovación
+                                    </li>
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <i class="fas fa-clock" style="color: #3b82f6; margin-right: 0.5rem;"></i> <strong>Horario:</strong> Lunes a Viernes 9:00 - 18:00, Sábados 10:00 - 14:00
+                                    </li>
+                                    <li style="padding: 0.5rem 0;">
+                                        <i class="fas fa-laptop-house" style="color: #3b82f6; margin-right: 0.5rem;"></i> <strong>Servicio a domicilio:</strong> Disponible en toda la ciudad y alrededores
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-question-circle"></i> Preguntas Frecuentes</h3>
+                                <ul style="list-style: none; margin: 1rem 0;">
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <strong style="color: #60a5fa;">¿Cuánto tiempo toma una reparación típica?</strong>
+                                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">La mayoría de las reparaciones se completan en 24-72 horas, dependiendo de la complejidad y disponibilidad de repuestos.</p>
+                                    </li>
+                                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(59, 130, 246, 0.1);">
+                                        <strong style="color: #60a5fa;">¿Ofrecen diagnóstico gratuito?</strong>
+                                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Sí, el diagnóstico inicial es gratuito. Solo pagas si decides proceder con la reparación.</p>
+                                    </li>
+                                    <li style="padding: 0.5rem 0;">
+                                        <strong style="color: #60a5fa;">¿Qué sucede si no pueden reparar mi dispositivo?</strong>
+                                        <p style="font-size: 0.9rem; margin-top: 0.3rem;">Si no podemos reparar tu dispositivo, no se te cobrará por el intento de reparación. Te ofreceremos alternativas y recomendaciones.</p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success" style="margin-top: 2rem;">
+                            <i class="fas fa-tag" style="color: #10b981; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Oferta especial:</strong> Menciona que nos encontraste a través de TechRepair Hub y recibe un 10% de descuento en tu primer servicio. Oferta válida para nuevos clientes.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 2rem 0;">
+                <div>
+                    <h3 style="color: #10b981; margin-bottom: 1rem;"><i class="fas fa-tools"></i> TechRepair Hub</h3>
+                    <p style="color: #94a3b8;">Portal de recursos técnicos y servicio profesional especializado</p>
+                </div>
+                <div>
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">Recursos Disponibles</h4>
+                    <ul style="list-style: none; color: #94a3b8;">
+                        <li>• Herramientas de diagnóstico</li>
+                        <li>• Códigos y comandos</li>
+                        <li>• Guías especializadas</li>
+                        <li>• Cursos y certificaciones</li>
+                    </ul>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">¿Necesitas ayuda técnica?</h4>
+                    <a href="https://wa.link/6zv8zc" target="_blank" 
+                       style="background: linear-gradient(135deg, #25d366, #128c7e); 
+                              color: white; padding: 0.8rem 1.5rem; border-radius: 25px; 
+                              text-decoration: none; font-weight: bold;
+                              display: inline-flex; align-items: center; gap: 0.5rem;
+                              box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
+                        <i class="fab fa-whatsapp"></i> Contáctanos
+                    </a>
+                    <p style="color: #94a3b8; margin-top: 1rem; font-size: 0.9rem;">
+                        Soporte profesional disponible
+                    </p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 1rem; text-align: center;">
+                <p>&copy; 2025 TechRepair Hub - Portal de recursos técnicos y servicios profesionales</p>
+            </div>
+        </footer>
+
+        <script>
+            // Función para mostrar tabs
+            function showTab(evt, tabName) {
+                var i, tabcontent, tabs;
+                
+                tabcontent = document.getElementsByClassName("tab-content");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].classList.remove("active");
+                }
+                
+                tabs = document.getElementsByClassName("tab");
+                for (i = 0; i < tabs.length; i++) {
+                    tabs[i].classList.remove("active");
+                }
+                
+                document.getElementById(tabName).classList.add("active");
+                evt.currentTarget.classList.add("active");
+            }
+
+            // Efectos de animación al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observar todas las cards para animación
+            document.addEventListener('DOMContentLoaded', function() {
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.6s ease';
+                    observer.observe(card);
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>

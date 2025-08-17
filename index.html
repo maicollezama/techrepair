@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechRepair Hub - Portal Profesional para Técnicos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .nav a:hover {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin: 3rem 0;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .section h2 {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.9), rgba(30, 41, 59, 0.9));
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+
+        .footer {
+            background: #0f172a;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wordpress-content-wrapper">
+        <header class="header">
+            <h1><i class="fas fa-tools"></i> TechRepair Hub</h1>
+            <p>Portal Profesional para Técnicos en Reparación y Soporte</p>
+        </header>
+
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">🏠 Inicio</a></li>
+                <li><a href="herramientas.html">🔧 Herramientas</a></li>
+                <li><a href="software.html">💻 Software</a></li>
+                <li><a href="codigos.html">📋 Códigos</a></li>
+                <li><a href="trucos.html">💡 Trucos</a></li>
+                <li><a href="recursos.html">📚 Recursos</a></li>
+                <li><a href="cursos.html">🎓 Cursos</a></li>
+                <li><a href="servicio.html">🛠️ Servicio</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <section class="section">
+                <h2><i class="fas fa-home"></i> Bienvenido a TechRepair Hub</h2>
+                <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;">
+                    Tu portal profesional para técnicos en reparación y soporte informático
+                </p>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3 style="color: #60a5fa; margin-bottom: 1rem;"><i class="fas fa-toolbox"></i> Herramientas Esenciales</h3>
+                        <p>Accede a nuestra colección de herramientas de diagnóstico, hardware, red y seguridad para profesionales.</p>
+                        <p style="margin-top: 1rem; text-align: center;">
+                            <a href="herramientas.html" style="display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 0.5rem 1rem; border-radius: 25px; text-decoration: none; transition: all 0.3s ease;">
+                                Ver Herramientas <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: #60a5fa; margin-bottom: 1rem;"><i class="fas fa-laptop-code"></i> Software Indispensable</h3>
+                        <p>Descubre el software más útil para limpieza, optimización, gestión de drivers y utilidades del sistema.</p>
+                        <p style="margin-top: 1rem; text-align: center;">
+                            <a href="software.html" style="display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 0.5rem 1rem; border-radius: 25px; text-decoration: none; transition: all 0.3s ease;">
+                                Ver Software <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: #60a5fa; margin-bottom: 1rem;"><i class="fas fa-terminal"></i> Códigos y Comandos</h3>
+                        <p>Explora nuestra biblioteca de códigos y comandos secretos para solucionar problemas avanzados.</p>
+                        <p style="margin-top: 1rem; text-align: center;">
+                            <a href="codigos.html" style="display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 0.5rem 1rem; border-radius: 25px; text-decoration: none; transition: all 0.3s ease;">
+                                Ver Códigos <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="grid" style="margin-top: 2rem;">
+                    <div class="card">
+                        <h3 style="color: #60a5fa; margin-bottom: 1rem;"><i class="fas fa-magic"></i> Trucos Profesionales</h3>
+                        <p>Aprende trucos y secretos profesionales para acelerar sistemas, solucionar problemas y eliminar malware.</p>
+                        <p style="margin-top: 1rem; text-align: center;">
+                            <a href="trucos.html" style="display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 0.5rem 1rem; border-radius: 25px; text-decoration: none; transition: all 0.3s ease;">
+                                Ver Trucos <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: #60a5fa; margin-bottom: 1rem;"><i class="fas fa-book"></i> Recursos y Bases de Datos</h3>
+                        <p>Consulta nuestros recursos y bases de datos con sitios web esenciales, ISOs y herramientas de boot.</p>
+                        <p style="margin-top: 1rem; text-align: center;">
+                            <a href="recursos.html" style="display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 0.5rem 1rem; border-radius: 25px; text-decoration: none; transition: all 0.3s ease;">
+                                Ver Recursos <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: #60a5fa; margin-bottom: 1rem;"><i class="fas fa-graduation-cap"></i> Formación y Certificaciones</h3>
+                        <p>Descubre certificaciones reconocidas, cursos online recomendados y canales de YouTube para tu formación.</p>
+                        <p style="margin-top: 1rem; text-align: center;">
+                            <a href="cursos.html" style="display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa; padding: 0.5rem 1rem; border-radius: 25px; text-decoration: none; transition: all 0.3s ease;">
+                                Ver Cursos <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem; text-align: center;">
+                    <h3 style="color: #10b981; margin-bottom: 1rem;"><i class="fas fa-wrench"></i> ¿Necesitas Servicio Técnico Profesional?</h3>
+                    <p style="margin-bottom: 1.5rem;">Ofrecemos servicios de reparación, mantenimiento e instalación con más de 10 años de experiencia.</p>
+                    <a href="servicio.html" style="display: inline-block; background: linear-gradient(135deg, #059669, #10b981); color: white; padding: 0.8rem 1.5rem; border-radius: 25px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); transition: all 0.3s ease;">
+                        Ver Servicios <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 2rem 0;">
+                <div>
+                    <h3 style="color: #10b981; margin-bottom: 1rem;"><i class="fas fa-tools"></i> TechRepair Hub</h3>
+                    <p style="color: #94a3b8;">Portal de recursos técnicos y servicio profesional especializado</p>
+                </div>
+                <div>
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">Recursos Disponibles</h4>
+                    <ul style="list-style: none; color: #94a3b8;">
+                        <li>• Herramientas de diagnóstico</li>
+                        <li>• Códigos y comandos</li>
+                        <li>• Guías especializadas</li>
+                        <li>• Cursos y certificaciones</li>
+                    </ul>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">¿Necesitas ayuda técnica?</h4>
+                    <a href="https://wa.link/6zv8zc" target="_blank" 
+                       style="background: linear-gradient(135deg, #25d366, #128c7e); 
+                              color: white; padding: 0.8rem 1.5rem; border-radius: 25px; 
+                              text-decoration: none; font-weight: bold;
+                              display: inline-flex; align-items: center; gap: 0.5rem;
+                              box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
+                        <i class="fab fa-whatsapp"></i> Contáctanos
+                    </a>
+                    <p style="color: #94a3b8; margin-top: 1rem; font-size: 0.9rem;">
+                        Soporte profesional disponible
+                    </p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 1rem; text-align: center;">
+                <p>&copy; 2025 TechRepair Hub - Portal de recursos técnicos y servicios profesionales</p>
+            </div>
+        </footer>
+
+        <script>
+            // Smooth scrolling para navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Efectos de animación al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observar todas las cards para animación
+            document.addEventListener('DOMContentLoaded', function() {
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.6s ease';
+                    observer.observe(card);
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>

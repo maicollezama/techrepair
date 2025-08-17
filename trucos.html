@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trucos y Secretos Profesionales - TechRepair Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .nav a:hover {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin: 3rem 0;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .section h2 {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.9), rgba(30, 41, 59, 0.9));
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+
+        .card h3 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card i {
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+
+        .trick-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .trick-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .trick-list li .title {
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .trick-list li .description {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            background: #0f172a;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .tab-container {
+            margin: 2rem 0;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab {
+            background: rgba(51, 65, 85, 0.8);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active, .tab:hover {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.2);
+            border-left: 4px solid #10b981;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.2);
+            border-left: 4px solid #f59e0b;
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.2);
+            border-left: 4px solid #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wordpress-content-wrapper">
+        <header class="header">
+            <h1><i class="fas fa-tools"></i> TechRepair Hub</h1>
+            <p>Portal Profesional para Técnicos en Reparación y Soporte</p>
+        </header>
+
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">🏠 Inicio</a></li>
+                <li><a href="herramientas.html">🔧 Herramientas</a></li>
+                <li><a href="software.html">💻 Software</a></li>
+                <li><a href="codigos.html">📋 Códigos</a></li>
+                <li><a href="trucos.html">💡 Trucos</a></li>
+                <li><a href="recursos.html">📚 Recursos</a></li>
+                <li><a href="cursos.html">🎓 Cursos</a></li>
+                <li><a href="servicio.html">🛠️ Servicio</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <section class="section">
+                <h2><i class="fas fa-lightbulb"></i> Trucos y Secretos Profesionales</h2>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab(event, 'aceleracion')">Aceleración del Sistema</button>
+                        <button class="tab" onclick="showTab(event, 'problemas')">Solución de Problemas</button>
+                        <button class="tab" onclick="showTab(event, 'malware')">Eliminación de Malware</button>
+                        <button class="tab" onclick="showTab(event, 'avanzados')">Trucos Avanzados</button>
+                    </div>
+
+                    <div id="aceleracion" class="tab-content active">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-tachometer-alt"></i> Optimización de Windows</h3>
+                                <ul class="trick-list">
+                                    <li>
+                                        <span class="title">Desactivar programas de inicio</span>
+                                        <span class="description">Usa la combinación Ctrl+Shift+Esc para abrir el Administrador de tareas, ve a la pestaña "Inicio" y desactiva los programas innecesarios que se inician con Windows.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Limpieza de disco avanzada</span>
+                                        <span class="description">Ejecuta cleanmgr.exe /sageset:1 y luego cleanmgr.exe /sagerun:1 para una limpieza profunda del sistema, incluyendo archivos de actualización de Windows.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Optimizar el rendimiento visual</span>
+                                        <span class="description">Abre "Propiedades del sistema" (Win+Pausa), ve a "Configuración avanzada del sistema", pestaña "Rendimiento" y selecciona "Ajustar para obtener el mejor rendimiento".</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Desfragmentación inteligente</span>
+                                        <span class="description">Para discos HDD, programa la desfragmentación semanal. Para SSD, usa el comando TRIM: fsutil behavior set DisableDeleteNotify 0</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-bolt"></i> Aceleración Instantánea</h3>
+                                <ul class="trick-list">
+                                    <li>
+                                        <span class="title">Liberar RAM al instante</span>
+                                        <span class="description">Crea un archivo .bat con el comando: EmptyStandbyList.exe workingsets y ejecútalo cuando necesites liberar memoria RAM rápidamente.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Prioridad de aplicaciones</span>
+                                        <span class="description">En el Administrador de tareas, haz clic derecho en un proceso y selecciona "Establecer prioridad" > "Alta" para darle más recursos del sistema.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Modo de alto rendimiento oculto</span>
+                                        <span class="description">Abre PowerShell como administrador y ejecuta: powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Desactivar efectos visuales innecesarios</span>
+                                        <span class="description">Ejecuta sysdm.cpl, ve a "Opciones avanzadas" > "Rendimiento" > "Configuración" y desactiva los efectos visuales que no necesites.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="problemas" class="tab-content">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-wrench"></i> Soluciones Rápidas</h3>
+                                <ul class="trick-list">
+                                    <li>
+                                        <span class="title">Pantalla azul recurrente</span>
+                                        <span class="description">Ejecuta verifier.exe como administrador para identificar controladores problemáticos. Selecciona "Crear configuración personalizada" > "Seleccionar controladores individuales" y marca los sospechosos.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Windows no arranca</span>
+                                        <span class="description">Crea un USB booteable con Windows y ejecuta los siguientes comandos en la consola de recuperación: bootrec /fixmbr, bootrec /fixboot, bootrec /rebuildbcd</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Problemas de conexión WiFi</span>
+                                        <span class="description">Ejecuta netsh winsock reset y netsh int ip reset, luego reinicia el equipo. Esto restablece la pila TCP/IP y soluciona muchos problemas de red.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-bug"></i> Problemas Comunes</h3>
+                                <ul class="trick-list">
+                                    <li>
+                                        <span class="title">Disco al 100%</span>
+                                        <span class="description">Desactiva Windows Search (services.msc > Windows Search > Desactivar), Superfetch y el Índice de Windows para solucionar el problema de disco al 100%.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Aplicaciones que no responden</span>
+                                        <span class="description">Usa el comando taskkill /f /im nombredelaplicacion.exe para forzar el cierre de aplicaciones bloqueadas desde la línea de comandos.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Archivos corruptos de Windows</span>
+                                        <span class="description">Ejecuta DISM /Online /Cleanup-Image /RestoreHealth seguido de sfc /scannow para reparar archivos del sistema dañados.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-warning" style="margin-top: 2rem;">
+                            <i class="fas fa-exclamation-triangle" style="color: #f59e0b; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Precaución:</strong> Antes de aplicar soluciones drásticas, siempre crea un punto de restauración del sistema y haz copias de seguridad de tus datos importantes.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="malware" class="tab-content">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-shield-virus"></i> Eliminación Manual de Malware</h3>
+                                <ul class="trick-list">
+                                    <li>
+                                        <span class="title">Modo seguro con redes</span>
+                                        <span class="description">Inicia Windows en modo seguro con redes (presiona F8 durante el arranque o mantén presionado Shift mientras haces clic en Reiniciar) para evitar que el malware se cargue.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Procesos sospechosos</span>
+                                        <span class="description">Usa Process Explorer (Sysinternals) para identificar procesos sospechosos. Verifica los procesos con VirusTotal haciendo clic derecho > Check VirusTotal.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Limpieza de registro</span>
+                                        <span class="description">Usa Autoruns (Sysinternals) para identificar y desactivar entradas maliciosas en el inicio del sistema, servicios y extensiones del navegador.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-virus-slash"></i> Protocolo Anti-Malware</h3>
+                                <ul class="trick-list">
+                                    <li>
+                                        <span class="title">Secuencia de limpieza profesional</span>
+                                        <span class="description">1) RKill para detener procesos maliciosos, 2) Malwarebytes para escaneo y limpieza, 3) AdwCleaner para adware, 4) Hitman Pro como segunda opinión.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Navegadores infectados</span>
+                                        <span class="description">Restablece la configuración del navegador y elimina extensiones sospechosas. Para Chrome: chrome://settings/resetProfileSettings</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Ransomware</span>
+                                        <span class="description">Desconecta inmediatamente el equipo de internet, utiliza herramientas como Emisoft Decryptor o No More Ransom Project para intentar recuperar archivos.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-danger" style="margin-top: 2rem;">
+                            <i class="fas fa-radiation" style="color: #ef4444; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>¡Advertencia!</strong> En casos de infecciones graves o ransomware, considera formatear el sistema y restaurar desde una copia de seguridad limpia como la opción más segura.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="avanzados" class="tab-content">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-user-secret"></i> Trucos de Expertos</h3>
+                                <ul class="trick-list">
+                                    <li>
+                                        <span class="title">Recuperación de datos de disco duro dañado</span>
+                                        <span class="description">Coloca el disco duro en el congelador dentro de una bolsa sellada durante 2 horas, luego conéctalo rápidamente y copia los datos más importantes antes de que se caliente.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Reparación de sectores defectuosos</span>
+                                        <span class="description">Usa HDD Regenerator para reparar sectores defectuosos en discos duros mecánicos, recuperando espacio y mejorando el rendimiento.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Recuperación de BIOS corrupta</span>
+                                        <span class="description">Utiliza el método de cortocircuito de CMOS: apaga el equipo, desconecta la alimentación, localiza los pines de reset CMOS en la placa base y cortocircuítalos durante 10 segundos.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-magic"></i> Soluciones Creativas</h3>
+                                <ul class="trick-list">
+                                    <li>
+                                        <span class="title">Recuperar contraseña de Windows</span>
+                                        <span class="description">Utiliza Kon-Boot o Offline NT Password & Registry Editor desde un USB booteable para restablecer o bypassear contraseñas de Windows.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Rescate de datos de SSD</span>
+                                        <span class="description">Para SSDs que no son reconocidos, prueba a conectarlos a diferentes puertos SATA o utiliza un adaptador USB-SATA con alimentación externa.</span>
+                                    </li>
+                                    <li>
+                                        <span class="title">Reparación de USB no reconocido</span>
+                                        <span class="description">Usa la herramienta ChipGenius para identificar el controlador exacto, luego busca y aplica el firmware específico para ese controlador.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success" style="margin-top: 2rem;">
+                            <i class="fas fa-graduation-cap" style="color: #10b981; font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Consejo profesional:</strong> Mantén un USB booteable con herramientas como Hiren's Boot CD, Ultimate Boot CD o Medicat DVD. Son kits de rescate completos para situaciones de emergencia.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; text-align: center;">
+                    <h3 style="color: #10b981; margin-bottom: 1rem;"><i class="fas fa-book"></i> Documentación de Procedimientos</h3>
+                    <p style="margin-bottom: 1.5rem;">Documenta siempre tus procedimientos de reparación. Esto te ayudará a crear tu propia base de conocimientos profesional.</p>
+                    <div class="grid" style="max-width: 800px; margin: 0 auto;">
+                        <div class="card">
+                            <h3><i class="fas fa-clipboard-list"></i> Plantilla de Documentación</h3>
+                            <ul class="trick-list">
+                                <li>
+                                    <span class="title">1. Problema presentado</span>
+                                    <span class="description">Descripción detallada del problema según lo reporta el cliente</span>
+                                </li>
+                                <li>
+                                    <span class="title">2. Diagnóstico realizado</span>
+                                    <span class="description">Herramientas utilizadas y resultados obtenidos</span>
+                                </li>
+                                <li>
+                                    <span class="title">3. Solución aplicada</span>
+                                    <span class="description">Pasos exactos realizados para solucionar el problema</span>
+                                </li>
+                                <li>
+                                    <span class="title">4. Recomendaciones</span>
+                                    <span class="description">Sugerencias para prevenir problemas similares en el futuro</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 2rem 0;">
+                <div>
+                    <h3 style="color: #10b981; margin-bottom: 1rem;"><i class="fas fa-tools"></i> TechRepair Hub</h3>
+                    <p style="color: #94a3b8;">Portal de recursos técnicos y servicio profesional especializado</p>
+                </div>
+                <div>
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">Recursos Disponibles</h4>
+                    <ul style="list-style: none; color: #94a3b8;">
+                        <li>• Herramientas de diagnóstico</li>
+                        <li>• Códigos y comandos</li>
+                        <li>• Guías especializadas</li>
+                        <li>• Cursos y certificaciones</li>
+                    </ul>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">¿Necesitas ayuda técnica?</h4>
+                    <a href="https://wa.link/6zv8zc" target="_blank" 
+                       style="background: linear-gradient(135deg, #25d366, #128c7e); 
+                              color: white; padding: 0.8rem 1.5rem; border-radius: 25px; 
+                              text-decoration: none; font-weight: bold;
+                              display: inline-flex; align-items: center; gap: 0.5rem;
+                              box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
+                        <i class="fab fa-whatsapp"></i> Contáctanos
+                    </a>
+                    <p style="color: #94a3b8; margin-top: 1rem; font-size: 0.9rem;">
+                        Soporte profesional disponible
+                    </p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 1rem; text-align: center;">
+                <p>&copy; 2025 TechRepair Hub - Portal de recursos técnicos y servicios profesionales</p>
+            </div>
+        </footer>
+
+        <script>
+            // Función para mostrar tabs
+            function showTab(evt, tabName) {
+                var i, tabcontent, tabs;
+                
+                tabcontent = document.getElementsByClassName("tab-content");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].classList.remove("active");
+                }
+                
+                tabs = document.getElementsByClassName("tab");
+                for (i = 0; i < tabs.length; i++) {
+                    tabs[i].classList.remove("active");
+                }
+                
+                document.getElementById(tabName).classList.add("active");
+                evt.currentTarget.classList.add("active");
+            }
+
+            // Efectos de animación al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observar todas las cards para animación
+            document.addEventListener('DOMContentLoaded', function() {
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.6s ease';
+                    observer.observe(card);
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>

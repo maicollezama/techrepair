@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Códigos y Comandos Secretos - TechRepair Hub</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .nav a:hover {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            margin: 3rem 0;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .section h2 {
+            color: #60a5fa;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.9), rgba(30, 41, 59, 0.9));
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+
+        .card h3 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card i {
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+
+        .code-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .code-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .code-list li .code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            color: #10b981;
+            display: inline-block;
+            margin-top: 0.3rem;
+        }
+
+        .code-list li .description {
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .footer {
+            background: #0f172a;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .tab-container {
+            margin: 2rem 0;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tab {
+            background: rgba(51, 65, 85, 0.8);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active, .tab:hover {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .copy-btn {
+            background: rgba(59, 130, 246, 0.2);
+            border: none;
+            color: #60a5fa;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: rgba(59, 130, 246, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wordpress-content-wrapper">
+        <header class="header">
+            <h1><i class="fas fa-tools"></i> TechRepair Hub</h1>
+            <p>Portal Profesional para Técnicos en Reparación y Soporte</p>
+        </header>
+
+        <nav class="nav">
+            <ul>
+                <li><a href="index.html">🏠 Inicio</a></li>
+                <li><a href="herramientas.html">🔧 Herramientas</a></li>
+                <li><a href="software.html">💻 Software</a></li>
+                <li><a href="codigos.html">📋 Códigos</a></li>
+                <li><a href="trucos.html">💡 Trucos</a></li>
+                <li><a href="recursos.html">📚 Recursos</a></li>
+                <li><a href="cursos.html">🎓 Cursos</a></li>
+                <li><a href="servicio.html">🛠️ Servicio</a></li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <section class="section">
+                <h2><i class="fas fa-terminal"></i> Códigos y Comandos Secretos</h2>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab(event, 'cmd')">Comandos CMD</button>
+                        <button class="tab" onclick="showTab(event, 'windows')">Códigos Windows</button>
+                        <button class="tab" onclick="showTab(event, 'acceso')">Códigos de Acceso</button>
+                        <button class="tab" onclick="showTab(event, 'bios')">BIOS y Hardware</button>
+                    </div>
+
+                    <div id="cmd" class="tab-content active">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-terminal"></i> Comandos de Diagnóstico</h3>
+                                <ul class="code-list">
+                                    <li>
+                                        <span class="description">Verificar y reparar archivos del sistema</span>
+                                        <span class="code">sfc /scannow <button class="copy-btn" onclick="copyToClipboard('sfc /scannow')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Verificar integridad de la imagen del sistema</span>
+                                        <span class="code">DISM /Online /Cleanup-Image /CheckHealth <button class="copy-btn" onclick="copyToClipboard('DISM /Online /Cleanup-Image /CheckHealth')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Reparar imagen del sistema</span>
+                                        <span class="code">DISM /Online /Cleanup-Image /RestoreHealth <button class="copy-btn" onclick="copyToClipboard('DISM /Online /Cleanup-Image /RestoreHealth')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Verificar disco duro</span>
+                                        <span class="code">chkdsk C: /f /r <button class="copy-btn" onclick="copyToClipboard('chkdsk C: /f /r')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Información completa del sistema</span>
+                                        <span class="code">systeminfo <button class="copy-btn" onclick="copyToClipboard('systeminfo')">Copiar</button></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-network-wired"></i> Comandos de Red</h3>
+                                <ul class="code-list">
+                                    <li>
+                                        <span class="description">Reiniciar la pila TCP/IP</span>
+                                        <span class="code">netsh int ip reset <button class="copy-btn" onclick="copyToClipboard('netsh int ip reset')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Liberar y renovar IP</span>
+                                        <span class="code">ipconfig /release && ipconfig /renew <button class="copy-btn" onclick="copyToClipboard('ipconfig /release && ipconfig /renew')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Limpiar caché DNS</span>
+                                        <span class="code">ipconfig /flushdns <button class="copy-btn" onclick="copyToClipboard('ipconfig /flushdns')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Ver todas las conexiones activas</span>
+                                        <span class="code">netstat -ano <button class="copy-btn" onclick="copyToClipboard('netstat -ano')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Escanear y reparar problemas de red</span>
+                                        <span class="code">netsh winsock reset <button class="copy-btn" onclick="copyToClipboard('netsh winsock reset')">Copiar</button></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="windows" class="tab-content">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fab fa-windows"></i> Códigos Ocultos de Windows</h3>
+                                <ul class="code-list">
+                                    <li>
+                                        <span class="description">Panel de control de Dios (GodMode)</span>
+                                        <span class="code">GodMode.{ED7BA470-8E54-465E-825C-99712043E01C} <button class="copy-btn" onclick="copyToClipboard('GodMode.{ED7BA470-8E54-465E-825C-99712043E01C}')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Opciones de energía avanzadas</span>
+                                        <span class="code">powercfg.cpl,,1 <button class="copy-btn" onclick="copyToClipboard('powercfg.cpl,,1')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Administrador de dispositivos</span>
+                                        <span class="code">devmgmt.msc <button class="copy-btn" onclick="copyToClipboard('devmgmt.msc')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Servicios del sistema</span>
+                                        <span class="code">services.msc <button class="copy-btn" onclick="copyToClipboard('services.msc')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Editor de políticas de grupo</span>
+                                        <span class="code">gpedit.msc <button class="copy-btn" onclick="copyToClipboard('gpedit.msc')">Copiar</button></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-keyboard"></i> Atajos de Teclado Avanzados</h3>
+                                <ul class="code-list">
+                                    <li>
+                                        <span class="description">Administrador de tareas</span>
+                                        <span class="code">Ctrl + Shift + Esc <button class="copy-btn" onclick="copyToClipboard('Ctrl + Shift + Esc')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Menú de opciones avanzadas</span>
+                                        <span class="code">Win + X <button class="copy-btn" onclick="copyToClipboard('Win + X')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Explorador de archivos</span>
+                                        <span class="code">Win + E <button class="copy-btn" onclick="copyToClipboard('Win + E')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Configuración del sistema</span>
+                                        <span class="code">Win + I <button class="copy-btn" onclick="copyToClipboard('Win + I')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Ejecutar como administrador</span>
+                                        <span class="code">Ctrl + Shift + Click <button class="copy-btn" onclick="copyToClipboard('Ctrl + Shift + Click')">Copiar</button></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="acceso" class="tab-content">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-key"></i> Códigos de Acceso y Recuperación</h3>
+                                <ul class="code-list">
+                                    <li>
+                                        <span class="description">Acceder a opciones de arranque avanzadas</span>
+                                        <span class="code">Shift + Reiniciar <button class="copy-btn" onclick="copyToClipboard('Shift + Reiniciar')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Modo seguro con símbolo del sistema</span>
+                                        <span class="code">bcdedit /set {default} safeboot minimal <button class="copy-btn" onclick="copyToClipboard('bcdedit /set {default} safeboot minimal')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Desactivar modo seguro</span>
+                                        <span class="code">bcdedit /deletevalue {default} safeboot <button class="copy-btn" onclick="copyToClipboard('bcdedit /deletevalue {default} safeboot')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Restablecer contraseña de Windows (requiere cuenta Microsoft)</span>
+                                        <span class="code">https://account.live.com/resetpassword.aspx <button class="copy-btn" onclick="copyToClipboard('https://account.live.com/resetpassword.aspx')">Copiar</button></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-user-shield"></i> Comandos de Seguridad</h3>
+                                <ul class="code-list">
+                                    <li>
+                                        <span class="description">Crear nuevo usuario administrador</span>
+                                        <span class="code">net user admin password /add && net localgroup administrators admin /add <button class="copy-btn" onclick="copyToClipboard('net user admin password /add && net localgroup administrators admin /add')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Habilitar cuenta de administrador oculta</span>
+                                        <span class="code">net user administrator /active:yes <button class="copy-btn" onclick="copyToClipboard('net user administrator /active:yes')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Deshabilitar cuenta de administrador oculta</span>
+                                        <span class="code">net user administrator /active:no <button class="copy-btn" onclick="copyToClipboard('net user administrator /active:no')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Ver todos los usuarios del sistema</span>
+                                        <span class="code">net user <button class="copy-btn" onclick="copyToClipboard('net user')">Copiar</button></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="bios" class="tab-content">
+                        <div class="grid">
+                            <div class="card">
+                                <h3><i class="fas fa-microchip"></i> Códigos de BIOS</h3>
+                                <ul class="code-list">
+                                    <li>
+                                        <span class="description">Contraseña maestra BIOS Dell</span>
+                                        <span class="code">dell, Dell, 1D3B, 3A5B, 1F5A <button class="copy-btn" onclick="copyToClipboard('dell, Dell, 1D3B, 3A5B, 1F5A')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Contraseña maestra BIOS HP</span>
+                                        <span class="code">hewlett, packard, hpinvent <button class="copy-btn" onclick="copyToClipboard('hewlett, packard, hpinvent')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Contraseña maestra BIOS Acer</span>
+                                        <span class="code">acer, ACER, BIOS <button class="copy-btn" onclick="copyToClipboard('acer, ACER, BIOS')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Contraseña maestra BIOS Lenovo</span>
+                                        <span class="code">lenovo, LENOVO, admin <button class="copy-btn" onclick="copyToClipboard('lenovo, LENOVO, admin')">Copiar</button></span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><i class="fas fa-laptop"></i> Códigos de Diagnóstico</h3>
+                                <ul class="code-list">
+                                    <li>
+                                        <span class="description">Diagnóstico de memoria Windows</span>
+                                        <span class="code">mdsched.exe <button class="copy-btn" onclick="copyToClipboard('mdsched.exe')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Información detallada del hardware</span>
+                                        <span class="code">msinfo32 <button class="copy-btn" onclick="copyToClipboard('msinfo32')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Herramienta de diagnóstico DirectX</span>
+                                        <span class="code">dxdiag <button class="copy-btn" onclick="copyToClipboard('dxdiag')">Copiar</button></span>
+                                    </li>
+                                    <li>
+                                        <span class="description">Información de rendimiento del sistema</span>
+                                        <span class="code">perfmon /report <button class="copy-btn" onclick="copyToClipboard('perfmon /report')">Copiar</button></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; text-align: center;">
+                    <h3 style="color: #10b981; margin-bottom: 1rem;"><i class="fas fa-exclamation-triangle"></i> Advertencia de Uso</h3>
+                    <p style="margin-bottom: 1.5rem;">Estos códigos y comandos son para uso profesional. Utilízalos con precaución y siempre bajo tu responsabilidad.</p>
+                    <div class="grid" style="max-width: 800px; margin: 0 auto;">
+                        <div class="card">
+                            <h3><i class="fas fa-shield-alt"></i> Recomendaciones</h3>
+                            <ul class="code-list">
+                                <li>
+                                    <span class="description">Siempre crea un punto de restauración antes de realizar cambios importantes en el sistema</span>
+                                </li>
+                                <li>
+                                    <span class="description">Ejecuta los comandos como administrador para asegurar su correcto funcionamiento</span>
+                                </li>
+                                <li>
+                                    <span class="description">Haz una copia de seguridad de tus datos importantes antes de realizar operaciones críticas</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; padding: 2rem 0;">
+                <div>
+                    <h3 style="color: #10b981; margin-bottom: 1rem;"><i class="fas fa-tools"></i> TechRepair Hub</h3>
+                    <p style="color: #94a3b8;">Portal de recursos técnicos y servicio profesional especializado</p>
+                </div>
+                <div>
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">Recursos Disponibles</h4>
+                    <ul style="list-style: none; color: #94a3b8;">
+                        <li>• Herramientas de diagnóstico</li>
+                        <li>• Códigos y comandos</li>
+                        <li>• Guías especializadas</li>
+                        <li>• Cursos y certificaciones</li>
+                    </ul>
+                </div>
+                <div style="text-align: center;">
+                    <h4 style="color: #60a5fa; margin-bottom: 1rem;">¿Necesitas ayuda técnica?</h4>
+                    <a href="https://wa.link/6zv8zc" target="_blank" 
+                       style="background: linear-gradient(135deg, #25d366, #128c7e); 
+                              color: white; padding: 0.8rem 1.5rem; border-radius: 25px; 
+                              text-decoration: none; font-weight: bold;
+                              display: inline-flex; align-items: center; gap: 0.5rem;
+                              box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
+                        <i class="fab fa-whatsapp"></i> Contáctanos
+                    </a>
+                    <p style="color: #94a3b8; margin-top: 1rem; font-size: 0.9rem;">
+                        Soporte profesional disponible
+                    </p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(59, 130, 246, 0.3); padding-top: 1rem; text-align: center;">
+                <p>&copy; 2025 TechRepair Hub - Portal de recursos técnicos y servicios profesionales</p>
+            </div>
+        </footer>
+
+        <script>
+            // Función para mostrar tabs
+            function showTab(evt, tabName) {
+                var i, tabcontent, tabs;
+                
+                tabcontent = document.getElementsByClassName("tab-content");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].classList.remove("active");
+                }
+                
+                tabs = document.getElementsByClassName("tab");
+                for (i = 0; i < tabs.length; i++) {
+                    tabs[i].classList.remove("active");
+                }
+                
+                document.getElementById(tabName).classList.add("active");
+                evt.currentTarget.classList.add("active");
+            }
+
+            // Función para copiar al portapapeles
+            function copyToClipboard(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                
+                // Mostrar mensaje de copiado
+                alert('Código copiado al portapapeles: ' + text);
+            }
+
+            // Efectos de animación al hacer scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observar todas las cards para animación
+            document.addEventListener('DOMContentLoaded', function() {
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.6s ease';
+                    observer.observe(card);
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>
